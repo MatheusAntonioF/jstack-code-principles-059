@@ -1,23 +1,26 @@
 import { Order } from '../entities/Order';
-import { DynamoOrdersRepository } from '../repository/DynamoOrdersRepository';
-import { SQSGateway } from '../gateways/SQSGateway';
-import { SESGateway } from '../gateways/SESGateway';
+
+import type { IOrdersRepository } from '../interfaces/repositories/IOrdersRepository';
+import type { IQueueGateway } from '../interfaces/gateways/IQueueGateway';
+import type { IEmailGateway } from '../interfaces/gateways/IEmailGateway';
 
 export class PlaceOrder {
+    constructor(
+        private readonly ordersRepository: IOrdersRepository,
+        private readonly queueGateway: IQueueGateway,
+        private readonly emailGateway: IEmailGateway
+    ) {}
+
     async execute() {
         const customerEmail = 'matheusantoniof@gmail.com';
         const amount = Math.ceil(Math.random() * 1000);
 
         const order = new Order(customerEmail, amount);
 
-        const dynamoOrdersRepository = new DynamoOrdersRepository();
-        const sqsGateway = new SQSGateway();
-        const sesGateway = new SESGateway();
-
-        await dynamoOrdersRepository.create(order);
-        await sqsGateway.publishMessage({ orderId: order.id });
-        await sesGateway.sendEmail({
-            from: 'JStore <noreply@matheus.dev.cloud@gmail.com>',
+        await this.ordersRepository.create(order);
+        await this.queueGateway.publishMessage({ orderId: order.id });
+        await this.emailGateway.sendEmail({
+            from: 'JStore <noreply@example.com>',
             to: [customerEmail],
             subject: `Pedido #${order.id} confirmado!`,
             html: `<h1>Obrigado pelo seu pedido!</h1>`,

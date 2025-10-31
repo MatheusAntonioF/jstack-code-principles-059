@@ -1,4 +1,5 @@
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
+import type { IEmailGateway } from '../interfaces/gateways/IEmailGateway';
 
 interface ISendEmailParams {
     from: string;
@@ -7,7 +8,7 @@ interface ISendEmailParams {
     html: string;
 }
 
-export class SESGateway {
+export class SESGateway implements IEmailGateway {
     private client = new SESClient();
 
     async sendEmail({
