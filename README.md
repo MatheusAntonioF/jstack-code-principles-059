@@ -27,3 +27,5 @@ Association - Is composed by Composition and Aggregation
 High-level (business logic - use cases) modules should not depend on low-level (infrastructure - external services) modules
 
 > Both should depend on abstraction
+
+## Factories
