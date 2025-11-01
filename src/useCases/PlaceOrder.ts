@@ -3,12 +3,14 @@ import { Order } from '../entities/Order';
 import type { IOrdersRepository } from '../interfaces/repositories/IOrdersRepository';
 import type { IQueueGateway } from '../interfaces/gateways/IQueueGateway';
 import type { IEmailGateway } from '../interfaces/gateways/IEmailGateway';
+import { Inject } from '../di/Inject';
 
 export class PlaceOrder {
     constructor(
+        @Inject('OrdersRepository')
         private readonly ordersRepository: IOrdersRepository,
-        private readonly queueGateway: IQueueGateway,
-        private readonly emailGateway: IEmailGateway
+        @Inject('QueueGateway') private readonly queueGateway: IQueueGateway,
+        @Inject('EmailGateway') private readonly emailGateway: IEmailGateway
     ) {}
 
     async execute() {

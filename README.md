@@ -29,3 +29,27 @@ High-level (business logic - use cases) modules should not depend on low-level (
 > Both should depend on abstraction
 
 ## Factories
+
+## Dependency Injection Container
+
+Register inside the container all the dependencies that needs to be injected
+
+> Type for register classes
+
+```
+type Constructor = new () => void;
+
+```
+
+## Decorators
+
+Decorator is a pattern that allows extending the behavior of a class by abstracting it in just one place
+
+To use decorators in typescript we need to enable 2 flags on `tsconfig.json`:
+
+```
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true /*
+```
+
+When this flag is active `emitDecoratorMetadata`, typescript emits some extra metadata like the `design:paramtypes` which contains a list of the dependencies a class receive in the constructor
